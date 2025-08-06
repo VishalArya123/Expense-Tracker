@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Custom styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500 focus:ring-2 focus:ring-offset-2 px-4 py-2 rounded-md font-medium transition-colors;
+  }
+  
+  .input-field {
+    @apply block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* React Big Calendar custom styles */
+.rbc-calendar {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm;
+}
+
+.rbc-header {
+  @apply text-gray-900 dark:text-gray-100 font-medium;
+}
+
+.rbc-date-cell {
+  @apply text-gray-600 dark:text-gray-400;
+}
+
+.rbc-event {
+  @apply rounded-md text-xs;
+}
+
+.rbc-event.income {
+  @apply bg-green-500;
+}
+
+.rbc-event.expense {
+  @apply bg-red-500;
+}
+
+@layer utilities {
+    .toast-enter {
+      animation: toastSlideIn 0.4s ease-out;
+    }
+    
+    .toast-exit {
+      animation: toastSlideOut 0.3s ease-in;
+    }
+  }
+  
+  @keyframes toastSlideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes toastSlideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  
+  /* Pulse animation for over-limit goals */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
